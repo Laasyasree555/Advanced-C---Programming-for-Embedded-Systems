@@ -1,1 +1,155 @@
+A28 - Squeeze the character in s1 that matches any character in the string s2
+Description:
 
+Read two strings s1 and s2 from user.
+Remove the characters in s1 that matches with s2.
+Input string:
+string 1: Dennis Ritchie
+string 2: Linux
+Output String:
+After squeeze s1: Des Rtche
+Should not use extra array or the pointer
+Pr-requisites:-
+
+Functions
+Pointers
+Arrays
+Objective: -
+To understand the concept of
+Functions
+Pointers & strings
+Arrays
+Inputs: -
+
+String1 and String2
+Sample execution: -
+Test Case 1:
+user@emertxe] ./squeeze
+Enter s1 : Dennis Ritchie
+Enter s2 : Linux
+After squeeze s1 : Des Rtche
+
+
+Test Case 2:
+user@emertxe] ./squeeze
+Enter s1 : Welcome
+Enter s2 : Emertxe
+After squeeze s1 : Wlco
+
+program:
+#include <stdio.h>
+
+void squeeze(char [], char []);
+void squeeze(char *str1, char *str2)
+{
+    int i = 0, j, k, found;
+    while(str1[i] != '\0')
+    {
+        found = 0;
+        for(j = 0; str2[j] != '\0'; j++)
+        {
+            if(str1[i] == str2[j])
+        {
+            found = 1;
+            break;
+        }
+        }
+    if(found == 1)
+    {
+    for(k = i; str1[k] != '\0'; k++)
+    {
+        str1[k] = str1[k+1];
+    }
+}
+else
+i++;
+    }
+}
+
+int main()
+{
+    char str1[30], str2[30];
+    
+    printf("Enter string1:");
+    scanf("%[^\n]", str1);
+    
+
+    printf("Enter string2:");
+    scanf(" %[^\n]", str2);
+    
+    squeeze(str1, str2);
+    
+    printf("After squeeze s1 : %s\n", str1);
+    
+}
+
+A30 - WAP to check given string is Pangram or not
+Description:
+
+Read a string from the user. Check whether the string is Pangram or not
+A pangram is a sentence containing every letter in the English Alphabet.
+Example 1 : "The quick brown fox jumps over the lazy dog ” is a Pangram [Contains all the characters from ‘a’ to ‘z’] 
+Example 2: “The quick brown fox jumps over the dog” is not a Pangram [Doesn’t contain all the characters from ‘a’ to ‘z’, as ‘l’, ‘z’, ‘y’ are missing]
+
+Pre-requisites:
+
+Strings
+Functions
+Pointers
+Input:
+Read a string from the user(use selective scanf)
+Output:
+Print whether the string is Pangram or not
+Sample Execution:
+Test Case 1:
+
+Enter the string: The quick brown fox jumps over the lazy dog
+
+The Entered String is a Pangram String
+
+Test Case 2:
+
+Enter the string: The quick brown fox jumps over the dog
+
+The Entered String is not a Pangram String
+
+program:
+#include <stdio.h>
+
+int pangram(char []);
+
+int pangram(char str[])
+{
+    char ch;
+    int i, flag;
+
+    for(ch = 'a'; ch <= 'z'; ch++)
+    {
+        flag = 0;
+        i = 0;
+        while(str[i] != '\0')
+        {
+            if(str[i] == ch || str[i] == ch - 32)
+            {
+                flag = 1;
+            }
+            i++;
+        }
+        if(flag == 0)
+            return 0;
+    }
+    return 1;
+}
+int main()
+{
+    char str[100];
+    scanf("%[^\n]", str);
+    int res = pangram(str);
+    if(res == 1)
+    {
+        printf("The Entered String is a Pangram String\n");
+    }
+    else
+    printf("The Entered String is not a Pangram String\n");
+    return 0;
+}
