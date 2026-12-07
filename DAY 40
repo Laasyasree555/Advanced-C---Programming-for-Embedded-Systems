@@ -1,0 +1,157 @@
+Storage Classes
+Global:
+- It should be outside the block.
+- Memory allocated to data segment.
+- Internal & external linkage.
+- Once variable is created outside the main function, we can access it anywhere in any function.
+
+Example 1:
+#include <stdio.h>
+int n = 10;
+void fun()
+{
+    printf("%d", n);
+}
+int main()
+{
+    printf("%d", n);
+    fun();
+}
+
+Output:
+10 10
+
+Example 2
+#include <stdio.h>
+int n = 10;
+void fun()
+{
+    n++;
+    printf("%d", n);
+}
+int main()
+{
+    fun();
+    printf("%d", n);
+}
+
+Memory representation:
+n = 10
+
+After n++:
+n = 11
+
+After returning to main:
+n = 11
+
+Output:
+11 11
+
+- The value is updated in the data segment.
+
+Example
+int n = 10;
+int main()
+{
+    int n = 20;
+
+    printf("%d", n);
+}
+
+Output:
+20
+
+Explanation:
+- Here, high priority is for the local variable if it is not a global variable.
+- Output is 20.
+
+Re-declaration is possible
+int n;
+int n;
+int n;
+
+- The value is assigned to zero by default.
+Re-definition is not possible
+int n;
+int n = 10;
+int n = 20;
+int main()
+{
+    printf("%d", n);
+}
+
+Explanation:
+- We can declare it for any number of times but can define it only once.
+- Not possible, re-definition error.
+
+Example
+int n;
+int n;
+int n = 10;
+int main()
+{
+    printf("%d", n);
+}
+
+
+Output:
+10
+
+Explanation:
+- This is possible.
+- The value gets updated. Last updated value only will be there in memory.
+
+Extern
+extern int n;
+
+
+Explanation:
+- Extern is used to access the previously declared variable.
+- It cannot assign a value to extern because it doesn't hold any memory.
+- We can access the value in any file of the same directory.
+
+Example:
+- Extern declares n.
+- The datatypes can be different in each file.
+- It's not an error if we declare extern inside the function block.
+- It can be accessed within that block, and for another function it is undeclared.
+- If I am using extern in the same file, we should not change the datatype from the defined [datatype – unclear].
+
+If changed:
+- Static global variable is restricted to use in another file.
+- Either global or static global variable should be used, but not both. It leads to an error.
+Example:
+static int n;
+int n;
+
+Example – Multiple files
+main.c
+#include <stdio.h>
+int n = 10;
+void fun();
+int main()
+{
+    fun();
+    printf("%d", n);
+}
+
+
+file.c
+#include <stdio.h>
+static int n;
+extern int n;
+void fun()
+{
+    printf("%d", n);
+}
+
+
+Output:
+0 10
+
+
+Note: The output is transcribed as written. The code shown has a potential declaration/linkage conflict, explained neither fully nor consistently in the notes.
+Table – Global variables
+Global variable	Scope	Lifetime	Memory allocation	Linkage
+1) Static	File	End of the program	Data segment	Internal
+2) Extern	Program	Same [as above]	Same [as above]	External
