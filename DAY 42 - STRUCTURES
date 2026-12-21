@@ -1,1 +1,66 @@
+STRUCTURES:
+- Collection of elements of different datatypes.
+- It is one of the user-defined datatype.
+syntax:
+keyword structure_name{
+//user-defined variables/members of different datatypes
+};
 
+eg:
+struct student{
+char name[50];
+int marks;
+float avg;
+};
+
+- both keyword and structure_name acts as a datatype.
+- For a structure there will be no memory allocated, unless the variable is created for structure.
+syntax:
+keyword structure_name variable_name;
+eg:
+struct student s;
+- By using this variable we can access the structure.
+eg:
+s.avg = 20.5;
+s.marks = 10;
+- for name, strcpy(s.name, "c program");
+
+- instead of passing multiple arguements to the function, we can pass as, print(s);
+- Structure_name won't give the address, to copy elements from 1 strcuture to another:
+eg:
+struct student s1 = {10, "Tingu", "Bangalore"};
+struct student s2;
+s2 = s1;
+return 0;
+
+- But for arrays we cannot copy like this.
+- Rearranging the structure members can reduce the structure padding.
+
+- copying different datatype structures is not possible.
+- And also typecasting the structure members is also not possible.
+eg:
+struct student s1, s2;
+struct detail e;
+s2 = s1 - possible
+e = s1 or e = s2 - not possible
+s1 == e - leads to complie time error.
+- if we want to compare 2 different structres,
+s1.num == e.num; \\possible
+
+- we cannot assign values to members of the structure, it leads to compile time error.
+- Because structure doesnot hold any memory, if we try to assign values to the members, causes compile time error.
+- Static keyword cannot be used for structure members.
+- Why? because, static allocates memory at complie time, where structure members allocates memory at runtime. so we cannot assign before.
+
+- we can also create variables like:
+eg:
+struct student{
+int num;
+char ch;
+}s1, s2; ---> These are the global variables.
+int main{
+struct student s3; ---> This is local variable
+}
+
+- Program will work without structure_name also it is called, "unanimous structure".
+- For this, global variable should be created there itself. Cannot create another variable for it after that.
