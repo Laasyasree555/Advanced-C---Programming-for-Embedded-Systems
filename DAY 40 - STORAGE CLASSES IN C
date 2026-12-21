@@ -149,9 +149,7 @@ void fun()
 Output:
 0 10
 
-
-Note: The output is transcribed as written. The code shown has a potential declaration/linkage conflict, explained neither fully nor consistently in the notes.
 Table – Global variables
-Global variable	Scope	Lifetime	Memory allocation	Linkage
-1) Static	File	End of the program	Data segment	Internal
-2) Extern	Program	Same [as above]	Same [as above]	External
+Global variable	  Scope	       Lifetime	            Memory allocation	Linkage
+1) Static	      File	       End of the program	Data segment	    Internal
+2) Extern	      Program	   End of the program	Data segment        External
