@@ -1,0 +1,180 @@
+Nested Structures in C:
+
+1. What is a Nested Structure?
+- A nested structure is a structure declared inside another structure.
+- It allows us to group related information together and organize complex data.
+- For example, consider a student who has:
+1) Name
+2) Date of birth (date and month)
+
+- Instead of declaring all these members separately, we can declare a "dob" structure inside the "student" structure.
+
+2. Syntax of Nested Structures:
+
+struct student
+{
+    char name[20];
+
+    struct dob
+    {
+        int date;
+        char month[20];
+    } d;
+};
+
+Explanation:
+- "struct student" is the outer structure.
+- "name" is a member of the outer structure.
+- "struct dob" is the inner structure (nested structure).
+- "date" and "month" are members of the inner structure.
+- "d" is a structure variable of type "struct dob", declared inside the outer structure.
+
+3. Accessing Members of a Nested Structure
+- To access members of a nested structure, we use the dot (".") operator twice.
+
+Syntax:
+
+outer_variable.inner_variable.member;
+
+Example
+
+#include <stdio.h>
+#include <string.h>
+
+struct student
+{
+    char name[20];
+
+    struct dob
+    {
+        int date;
+        char month[20];
+    } d;
+};
+
+int main()
+{
+    struct student s;
+
+    strcpy(s.name, "Hello");
+
+    s.d.date = 12;
+    strcpy(s.d.month, "December");
+
+    printf("Name: %s\n", s.name);
+    printf("Date: %d\n", s.d.date);
+    printf("Month: %s\n", s.d.month);
+
+    return 0;
+}
+
+Output:
+
+Name: Hello
+Date: 12
+Month: December
+
+4. Understanding Member Access
+
+Expression| Meaning
+"s.name"| Accesses the name of the student
+"s.d"| Accesses the inner structure
+"s.d.date"| Accesses the date member
+"s.d.month"| Accesses the month member
+
+- Important: The dot operator is used because "s" and "d" are structure variables, not pointers.
+
+5. Declaring Structures Separately
+
+- We can also declare the inner and outer structures separately.
+
+struct dob
+{
+    int date;
+    char month[20];
+};
+
+struct student
+{
+    char name[20];
+    struct dob d;
+};
+
+- Here, "struct dob" is declared independently and then used as a member inside "struct student".
+- The member-access syntax remains the same:
+s.d.date = 12;
+
+6. Creating Multiple Structure Variables
+
+- We can create multiple variables of the same structure type.
+
+struct student s1, s2;
+
+- Each variable has its own copy of the structure members.
+
+For example:
+
+s1.d.date = 12;
+s2.d.date = 25;
+
+- Changing "s1" does not affect "s2".
+
+7. Array of Structures
+
+- If we want to store details of multiple students, we can create an array of structures.
+
+struct student arr[2];
+
+- We can access the members using array indexing and the dot operator.
+
+arr[0].d.date = 12;
+arr[1].d.date = 25;
+
+For nested members:
+
+arr[0].name
+arr[0].d.date
+arr[0].d.month
+
+Remember: Array indexing is performed first, followed by structure member access.
+
+8. Important Points to Remember
+
+1. A nested structure is a structure declared inside another structure.
+2. The inner structure helps organize related information.
+3. The outer structure can contain normal members as well as another structure.
+4. To access nested members, use the dot operator repeatedly.
+5. A nested structure can also be declared separately and used as a member of another structure.
+6. We can create multiple variables of a structure type.
+7. We can create arrays of structures to store multiple records.
+8. Each structure variable has its own independent set of members.
+9. The inner structure member must be accessed through its containing structure variable.
+10. Structure members can be of different data types, including other structure types.
+
+9. Quick Revision
+
+struct outer
+{
+    int a;
+
+    struct inner
+    {
+        int b;
+    } i;
+};
+
+int main()
+{
+    struct outer x;
+
+    x.a = 10;
+    x.i.b = 20;
+
+    return 0;
+}
+
+Here:
+
+- "x.a" accesses the outer structure member.
+- "x.i" accesses the inner structure variable.
+- "x.i.b" accesses the inner structure member.
