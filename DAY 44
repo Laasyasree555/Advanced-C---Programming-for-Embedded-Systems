@@ -1,55 +1,42 @@
-# File I/O in C
+File I/O in C:
 
-## 1. Introduction to File I/O
+1. Introduction to File I/O
+- File I/O (Input/Output) in C is used to read data from files and write data into files.
+- A file is a sequence of bytes stored in secondary storage.
 
-File I/O (Input/Output) in C is used to read data from files and write data into files.
+Why do we use files?
+- Persistent storage: Data remains stored even after program termination.
+- Theoretically unlimited storage: Files can store large amounts of data, limited by the storage device and file system.
+- Flexibility: We can store different types of data.
+- Data sharing: Stored data can be accessed by other programs.
 
-A file is a sequence of bytes stored in secondary storage.
+Types of Files
+1. Text Files: Store data in a human-readable format.
+2. Binary Files: Store data in binary format (raw bytes).
 
-### Why do we use files?
-- **Persistent storage:** Data remains stored even after program termination.
-- **Theoretically unlimited storage:** Files can store large amounts of data, limited by the storage device and file system.
-- **Flexibility:** We can store different types of data.
-- **Data sharing:** Stored data can be accessed by other programs.
+2. File Handling Functions
+- The following functions are available in the `<stdio.h>` header file.
 
-### Types of Files
-1. **Text Files:** Store data in a human-readable format.
-2. **Binary Files:** Store data in binary format (raw bytes).
+1. fopen()
+- Used to open a file in a specified mode.
+Syntax:
 
----
-
-## 2. File Handling Functions
-
-The following functions are available in the `<stdio.h>` header file.
-
-### 1. fopen()
-
-Used to open a file in a specified mode.
-
-**Syntax:**
-```c
 FILE *fopen(const char *filename, const char *mode);
-```
 
 - `filename` – Name of the file.
 - `mode` – Specifies how the file should be opened.
 - Returns a file pointer if successful.
 - Returns `NULL` if the file cannot be opened.
 
-### 2. fclose()
+2. fclose()
+- Used to close an opened file.
+Syntax:
 
-Used to close an opened file.
-
-**Syntax:**
-```c
 int fclose(FILE *stream);
-```
 
-Returns `0` on successful closure and `EOF` if an error occurs.
+- Returns `0` on successful closure and `EOF` if an error occurs.
 
----
-
-## 3. File Opening Modes
+3. File Opening Modes
 
 | Mode | Description |
 |---|---|
@@ -60,7 +47,7 @@ Returns `0` on successful closure and `EOF` if an error occurs.
 | `w+` | Opens a file for reading and writing. Creates a file if needed and truncates existing content. |
 | `a+` | Opens a file for reading and appending. Creates a file if it doesn't exist. |
 
-**Important points:**
+Important points:
 - `r` does not create a file if it doesn't exist.
 - `w` creates a new file if it doesn't exist; otherwise, it overwrites the existing content.
 - `a` creates a file if it doesn't exist; otherwise, new data is added at the end.
@@ -68,9 +55,8 @@ Returns `0` on successful closure and `EOF` if an error occurs.
 - `w+` deletes the existing content when opening the file.
 - `a+` preserves existing content and writes new data at the end.
 
-### Binary File Modes
-
-Adding `b` to the mode specifies binary file handling.
+# Binary File Modes
+- Adding `b` to the mode specifies binary file handling.
 
 Examples:
 - `rb` – Read binary file.
@@ -78,11 +64,9 @@ Examples:
 - `ab` – Append binary file.
 - `rb+` – Read and write binary file.
 
----
 
-## 4. Basic File Handling Example
+4. Basic File Handling Example
 
-```c
 #include <stdio.h>
 
 int main()
@@ -103,145 +87,107 @@ int main()
 
     return 0;
 }
-```
 
-**Note:** Always check whether `fopen()` returns `NULL` before performing file operations.
+Note: Always check whether `fopen()` returns `NULL` before performing file operations.
 
----
 
-## 5. File Positioning Functions
-
-These functions help us determine or change the current position of the file pointer.
-
-### 1. ftell()
-
-Used to find the current position of the file pointer.
-
-**Syntax:**
-```c
+5. File Positioning Functions
+- These functions help us determine or change the current position of the file pointer.
+1. ftell()
+- Used to find the current position of the file pointer.
+Syntax:
 long ftell(FILE *stream);
-```
 
-Returns the current file position. Returns `-1L` if an error occurs.
+- Returns the current file position. Returns `-1L` if an error occurs.
 
-### 2. fseek()
+2. fseek()
+- Used to move the file pointer to a specified position.
 
-Used to move the file pointer to a specified position.
-
-**Syntax:**
-```c
+Syntax:
 int fseek(FILE *stream, long offset, int origin);
-```
 
-**Origins:**
+Origins:
 
 | Constant | Meaning |
-|---|---|
 | `SEEK_SET` | Beginning of the file |
 | `SEEK_CUR` | Current position |
 | `SEEK_END` | End of the file |
 
 Examples:
-```c
 fseek(fp, 0, SEEK_SET);  // Beginning
 fseek(fp, 5, SEEK_SET);  // 5 bytes from beginning
 fseek(fp, 2, SEEK_CUR);  // Move 2 bytes forward
 fseek(fp, 0, SEEK_END);  // End of file
-```
 
-Returns `0` on success and non-zero on failure.
+- Returns `0` on success and non-zero on failure.
 
-### 3. rewind()
+3. rewind()
+- Used to move the file pointer back to the beginning of the file.
 
-Used to move the file pointer back to the beginning of the file.
-
-**Syntax:**
-```c
+Syntax:
 rewind(fp);
-```
 
-It also clears the EOF and error indicators.
+- It also clears the EOF and error indicators.
 
----
+6. Error and EOF Checking Functions
 
-## 6. Error and EOF Checking Functions
+1. ferror()
+- Used to check whether an error has occurred during a file operation.
 
-### 1. ferror()
-
-Used to check whether an error has occurred during a file operation.
-
-**Syntax:**
-```c
+Syntax:
 ferror(fp);
-```
 
 - Returns `0` if no error has occurred.
 - Returns a non-zero value if an error indicator is set.
 
-### 2. feof()
+2. feof()
 
 Used to check whether the End Of File (EOF) indicator is set.
 
-**Syntax:**
-```c
+Syntax:
 feof(fp);
-```
 
 - Returns `0` if the EOF indicator is not set.
 - Returns a non-zero value if the EOF indicator is set.
 
-**Important:** `feof()` becomes true only after an operation attempts to read beyond the available file data. It does not predict the end of the file.
+Important: `feof()` becomes true only after an operation attempts to read beyond the available file data. It does not predict the end of the file.
 
----
+7. Reading and Writing Functions
 
-## 7. Reading and Writing Functions
+1. fread()
+- Used to read data from a file.
 
-### 1. fread()
-
-Used to read data from a file.
-
-**Syntax:**
-```c
+Syntax:
 fread(ptr, size, count, fp);
-```
 
-### 2. fwrite()
+2. fwrite()
+- Used to write data into a file.
 
-Used to write data into a file.
-
-**Syntax:**
-```c
+Syntax:
 fwrite(ptr, size, count, fp);
-```
 
-**Parameters:**
+Parameters:
 - `ptr` – Address of the memory location.
 - `size` – Size of each element in bytes.
 - `count` – Number of elements to read or write.
 - `fp` – File pointer.
 
-Both functions return the number of elements successfully read or written.
+- Both functions return the number of elements successfully read or written.
 
-**Example:**
-```c
+Example:
+
 int arr[5] = {10, 20, 30, 40, 50};
-
 fwrite(arr, sizeof(int), 5, fp);
-```
 
-This writes five integer elements into the file.
+- This writes five integer elements into the file.
 
 To read them back:
 
-```c
 int arr[5];
 
 fread(arr, sizeof(int), 5, fp);
-```
 
----
-
-## 8. Important Points to Remember
+8. Important Points to Remember
 
 - `FILE` is a structure type used to manage file streams.
 - A file pointer is declared using `FILE *`.
@@ -256,11 +202,8 @@ fread(arr, sizeof(int), 5, fp);
 - `ferror()` checks the error indicator.
 - Always close files after completing file operations.
 
----
 
-**Header File:**
-```c
+Header File:
 #include <stdio.h>
-```
 
-**File I/O is an important concept in C because it allows programs to store and retrieve data permanently.**
+- File I/O is an important concept in C because it allows programs to store and retrieve data permanently.
