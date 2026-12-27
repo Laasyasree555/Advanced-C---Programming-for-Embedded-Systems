@@ -1,0 +1,144 @@
+# Standard I/O (10/12/26)
+
+OS uses 3 file descriptors for input and output:
+
+- 0 - stdin (keyboard, files, pipes)
+- 1 - stdout (console, files, pipes)
+- 2 - stderr (console, files, pipes)
+
+- These are called the standard streams.
+
+## getchar()
+
+Takes only one char at a time. The remaining input stays in the buffer.
+
+```c
+int ch;              // input: abcdef
+ch = getchar();      // a
+ch = getchar();      // b
+printf("%c", ch);    // output: b
+```
+
+Use int (not char) for ch, so that EOF can be checked properly.
+
+## scanf with getchar
+
+```c
+char ch, str[20];
+scanf("%19s", str);            // input: hi hello
+getchar();                     // eats the space
+scanf("%c", &ch);
+printf("%s %c\n", str, ch);    // output: hi h
+```
+
+## EOF
+
+Ctrl+D in Linux (Ctrl+Z and Enter in Windows) means end of input.
+
+Counting lines, words and characters:
+
+```c
+#include <stdio.h>
+
+int main() {
+    int l_c = 0, w_c = 0, c_c = 0;
+    int ch, in_word = 0;
+
+    while ((ch = getchar()) != EOF) {
+        c_c++;
+        if (ch == '\n')
+            l_c++;
+        if (ch == ' ' || ch == '\t' || ch == '\n')
+            in_word = 0;
+        else if (!in_word) {
+            in_word = 1;
+            w_c++;
+        }
+    }
+    printf("lines=%d words=%d chars=%d\n", l_c, w_c, c_c);
+    return 0;
+}
+```
+
+## printf
+
+It returns the number of characters printed.
+
+```c
+int printf(const char *format, ...);   // ... is called ellipsis
+
+int res = printf("%f\n", 10.5);   // 10.500000
+printf("%d\n", res);              // 10 (\n is also counted)
+
+printf("%d\n", printf("hi"));     // hi2
+```
+
+Some format specifiers:
+
+```c
+// %e %E  - exponential form
+// %a %A  - float in hexadecimal
+
+printf("%3d %3d", 10, 1);          // " 10   1"  spaces on left
+printf("%-3d %-3d", 10, 1);        // "10  1  "  spaces on right
+printf("%.*s", 5, "helloworld");   // hello
+printf("%*s", 10, "hello");        // "     hello"
+printf("%x\n", 0x1234);            // 1234
+printf("%#x\n", 0x1234);           // 0x1234
+```
+
+## scanf
+
+```c
+int n1, n2;
+scanf("Enter the number: %d %d", &n1, &n2);
+printf("%d %d", n1, n2);
+```
+
+If we type only numbers here, it gives random values, because the text inside scanf has to be typed exactly. Better to print the message using printf, and check that scanf returns 2.
+
+For strings with spaces use fgets. Never use gets (no size limit).
+
+## sprintf, sscanf
+
+Same as printf and scanf, but they work on a string.
+
+```c
+char buf[50];
+int a, b;
+snprintf(buf, sizeof buf, "%d %d", 10, 20);   // safer than sprintf
+sscanf(buf, "%d %d", &a, &b);                 // a=10, b=20
+```
+
+## Output buffer
+
+Output is first stored in a buffer. It gets flushed (printed) when:
+
+- program ends normally
+- there is a \n (when printing to terminal)
+- input is read (usually)
+- fflush(stdout) is called
+- buffer is full
+
+```c
+for (int i = 0; i < 10; i++) {
+    printf("hello");   // all 10 print together at the end
+    sleep(1);          // needs unistd.h
+}
+```
+
+With "hello\n", one hello prints every second.
+
+stderr is unbuffered.
+
+## Clearing input buffer
+
+```c
+__fpurge(stdin);   // needs stdio_ext.h, Linux (glibc)
+
+// works everywhere
+int c;
+while ((c = getchar()) != '\n' && c != EOF);
+```
+
+Don't use fflush(stdin), its behaviour is undefined.
