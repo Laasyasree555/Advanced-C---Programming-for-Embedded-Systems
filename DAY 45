@@ -10,7 +10,7 @@ OS uses 3 file descriptors for input and output:
 
 ## getchar()
 
-Takes only one char at a time. The remaining input stays in the buffer.
+- Takes only one char at a time. The remaining input stays in the buffer.
 
 ```c
 int ch;              // input: abcdef
@@ -19,7 +19,7 @@ ch = getchar();      // b
 printf("%c", ch);    // output: b
 ```
 
-Use int (not char) for ch, so that EOF can be checked properly.
+- Use int (not char) for ch, so that EOF can be checked properly.
 
 ## scanf with getchar
 
@@ -33,7 +33,7 @@ printf("%s %c\n", str, ch);    // output: hi h
 
 ## EOF
 
-Ctrl+D in Linux (Ctrl+Z and Enter in Windows) means end of input.
+- Ctrl+D in Linux (Ctrl+Z and Enter in Windows) means end of input.
 
 Counting lines, words and characters:
 
@@ -62,7 +62,7 @@ int main() {
 
 ## printf
 
-It returns the number of characters printed.
+- It returns the number of characters printed.
 
 ```c
 int printf(const char *format, ...);   // ... is called ellipsis
@@ -101,7 +101,7 @@ For strings with spaces use fgets. Never use gets (no size limit).
 
 ## sprintf, sscanf
 
-Same as printf and scanf, but they work on a string.
+- Same as printf and scanf, but they work on a string.
 
 ```c
 char buf[50];
@@ -127,9 +127,9 @@ for (int i = 0; i < 10; i++) {
 }
 ```
 
-With "hello\n", one hello prints every second.
+- With "hello\n", one hello prints every second.
 
-stderr is unbuffered.
+- stderr is unbuffered.
 
 ## Clearing input buffer
 
@@ -141,4 +141,4 @@ int c;
 while ((c = getchar()) != '\n' && c != EOF);
 ```
 
-Don't use fflush(stdin), its behaviour is undefined.
+- Don't use fflush(stdin), its behaviour is undefined.
