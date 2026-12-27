@@ -1,4 +1,4 @@
-# Standard I/O (10/12/26)
+# Standard I/O
 
 OS uses 3 file descriptors for input and output:
 
