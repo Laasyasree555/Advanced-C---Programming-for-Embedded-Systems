@@ -1,0 +1,168 @@
+Pointers and Dynamic Memory in C
+
+- Note: The stderr file stream is unbuffered.
+
+
+TYPES OF POINTERS (ADVANCED POINTERS)
+
+1. Wild pointer
+An uninitialized pointer. It holds a garbage (unknown) address.
+    int *ptr;    // wild pointer
+To avoid this, initialize it with NULL.
+
+2. NULL pointer
+A pointer that points to nothing.
+    int *ptr = NULL;
+    int *ptr2 = 0;    // also a NULL pointer
+NULL is a null pointer constant. It is different from the character '\0'.
+Never dereference a NULL pointer.
+
+3. Void pointer
+A generic pointer that can hold the address of any data type.
+void is an incomplete type, so we must typecast the pointer before
+dereferencing it, otherwise we get a compile time error.
+
+    int num = 0x12345678;
+    void *ptr = &num;
+    printf("%x", *(int *)ptr);       // 12345678
+    printf("%hhx", *(char *)ptr);    // 78
+    printf("%hx", *(short *)ptr);    // 5678
+
+These outputs are for a little endian system, where memory holds
+78 56 34 12.
+
+((char *)ptr)[i] and *((char *)ptr + i) are the same.
+(char *)ptr[i] is different and wrong for a void pointer, because
+ptr[i] is evaluated before the cast.
+
+In GCC, sizeof(void) is 1. This is a GCC extension, not standard C.
+
+4. Dangling pointer
+A pointer that still holds the address of memory that is no longer valid.
+It happens after free(), or when a function returns the address of a
+local variable.
+Accessing it is undefined behaviour. It may even print the old value.
+    free(ptr);
+    ptr = NULL;    // avoids a dangling pointer
+Other copies of the same address are still dangling.
+
+
+DYNAMIC MEMORY ALLOCATION
+
+Drawbacks of static arrays:
+1. Fixed size
+2. We cannot increase or decrease the size
+
+malloc and calloc allocate memory dynamically.
+realloc increases or decreases the size.
+free releases the memory.
+All of these are declared in stdlib.h.
+Memory is allocated in the heap segment.
+
+Heap memory stays allocated until we free it or the program ends.
+Forgetting to free it causes a memory leak.
+
+malloc
+
+Prototype:
+    void *malloc(size_t size);
+
+Returns the address of the allocated memory, or NULL if it fails.
+Always check for NULL before using it.
+The memory is not initialized, so it contains garbage values.
+
+    char *ptr = malloc(4);    // like char arr[4]
+    for (int i = 0; i < 4; i++)
+        scanf("%c", &ptr[i]);     // input: ABCD
+    for (int i = 0; i < 4; i++)
+        printf("%c", ptr[i]);     // output: ABCD
+    free(ptr);
+
+To store 5 int values:
+    int *ptr = malloc(5 * sizeof(int));    // 20 bytes if int is 4 bytes
+
+    float *f = malloc(4);     // can store only one float
+    double *d = malloc(4);    // too small for a double (8 bytes)
+The second line compiles, but writing to *d is undefined behaviour.
+
+Storing an int and a char in the same 5 byte block:
+    void *ptr = malloc(5);
+    scanf("%d", (int *)ptr);
+    scanf("%c", (char *)ptr + 4);
+    printf("int = %d\n", *(int *)ptr);
+    printf("char = %c\n", *((char *)ptr + 4));
+    free(ptr);
+
+Input: 10A
+Output: int = 10, char = A
+
+If we store the char first, placing an int right after it can cause
+alignment problems.
+
+calloc
+
+Syntax:
+    calloc(number_of_elements, size_of_each_element);
+
+Examples:
+    calloc(8, 1);    // 8 chars
+    calloc(4, 4);    // 4 ints
+    calloc(2, 8);    // 2 doubles
+
+All bytes are set to 0.
+Returns a pointer on success, otherwise NULL.
+malloc is usually faster than calloc because it does not initialize.
+
+realloc
+
+    int *ptr = malloc(4);
+    int *temp = realloc(ptr, 8);
+    if (temp != NULL)
+        ptr = temp;
+    free(ptr);
+
+If there is free space next to the block, it is extended there.
+Otherwise a new block is allocated, the old data is copied, the old
+block is freed and the new address is returned.
+If realloc fails, it returns NULL and the old block stays unchanged,
+so we use a temporary pointer.
+
+free
+
+    char *ptr1 = malloc(20);
+    strcpy(ptr1, "hello");    // needs string.h
+    char *ptr2 = malloc(20);
+    strcpy(ptr2, ptr1);
+    printf("%s\n", ptr2);
+    free(ptr1);
+    free(ptr2);
+
+One free call releases only one block.
+Freeing the same block twice is undefined behaviour. It often gives
+"double free detected" and "Aborted (core dumped)".
+free(NULL) is safe and does nothing.
+
+Effects of memory leaks
+1. Available memory keeps reducing
+2. The application and system run slower
+3. The program may crash or be killed by the OS
+
+
+POINTER ARITHMETIC
+
+We can add or subtract an integer from a pointer.
+Multiplication and division are not allowed.
+
+When we add a constant to a pointer, the constant is scaled by the
+size of the data type:
+    ptr + 2 means address + 2 * sizeof(data type)
+
+Subtracting two pointers gives the number of elements between them.
+Both must be of the same type and point into the same array.
+    Addresses 104 and 100, int of 4 bytes:
+    (104 - 100) / 4 = 1
+
+Not possible: ptr1 + ptr2, ptr1 * ptr2, ptr1 / ptr2
+
+
+Applications developed in C often use a command line interface.
