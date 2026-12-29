@@ -1,0 +1,64 @@
+QUALIFIERS IN C
+
+- Qualifiers add a property to a variable and control how it can be used.
+- The common ones are const and volatile.
+
+
+CONST
+
+- Use const when you don't want a variable's value to be changed.
+
+int main(void)
+{
+    const int num = 10;   // local variable, normally on the stack
+    num++;                // compile time error
+    return 0;
+}
+
+- Initialize a const variable when you declare it, because you can't assign to it later.
+
+
+CONST WITH POINTERS
+
+- Read the declaration from right to left.
+
+const int *ptr;               pointer to const int
+int const *ptr;               same as above
+                              (value can't change, pointer can)
+
+int *const ptr = &a;          const pointer to int
+                              (value can change, pointer can't)
+
+const int *const ptr = &a;    const pointer to const int
+                              (neither can change)
+
+Example:
+
+int a = 10, b = 20;
+
+const int *p1 = &a;
+p1 = &b;        // OK
+*p1 = 30;       // error
+
+int *const p2 = &a;
+*p2 = 30;       // OK
+p2 = &b;        // error
+
+const int *const p3 = &a;
+*p3 = 30;       // error
+p3 = &b;        // error
+
+
+IMPORTANT POINTS
+
+- const int *ptr doesn't make a constant. You can still do a = 50,
+  you just can't change it through ptr.
+- Changing a const variable through a cast pointer is undefined behaviour.
+- const is useful in function parameters to protect the caller's data,
+  e.g. size_t strlen(const char *s);
+
+
+VOLATILE
+
+- volatile tells the compiler that a value can change unexpectedly, so it must read it from memory every time. 
+- It's used for hardware registers and variables shared with interrupts.
